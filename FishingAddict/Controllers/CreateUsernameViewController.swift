@@ -20,8 +20,13 @@ class CreateUsernameViewController: UIViewController {
     
 	@IBAction func nextButtonTapped(_ sender: UIButton) {
 		guard let firUser = Auth.auth().currentUser,
-			let username = usernameTextField.text,
-			!username.isEmpty else { return }
+			let input = usernameTextField.text else { return }
+		
+		let username = input.trimmingCharacters(in: .whitespacesAndNewlines)
+		guard isValidUsername(username) else {
+			presentInvalidUsernameAlert()
+			return
+		}
 		
 		UserService.create(firUser, username: username) { (user) in
 			guard let user = user else {
@@ -35,5 +40,19 @@ class CreateUsernameViewController: UIViewController {
 			self.view.window?.rootViewController = initialViewController
 			self.view.window?.makeKeyAndVisible()
 		}
+	}
+	
+	// Usernames must be 3-20 characters: letters, numbers, or underscores.
+	private func isValidUsername(_ username: String) -> Bool {
+		let pattern = "^[A-Za-z0-9_]{3,20}$"
+		return username.range(of: pattern, options: .regularExpression) != nil
+	}
+	
+	private func presentInvalidUsernameAlert() {
+		let alert = UIAlertController(title: "Invalid Username",
+									  message: "Usernames must be 3-20 characters and contain only letters, numbers, or underscores.",
+									  preferredStyle: .alert)
+		alert.addAction(UIAlertAction(title: "OK", style: .default))
+		present(alert, animated: true)
 	}
 }

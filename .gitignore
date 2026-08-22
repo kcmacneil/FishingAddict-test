@@ -1,0 +1,11 @@
+# Firebase configuration contains the project API key — keep it out of version control.
+# Download your own copy from the Firebase console and place it at:
+#   FishingAddict/Supporting Files/GoogleService-Info.plist
+FishingAddict/Supporting Files/GoogleService-Info.plist
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
