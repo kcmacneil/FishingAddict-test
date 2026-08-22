@@ -20,9 +20,9 @@ class Post {
 	var dictValue: [String : Any] {
 		let createdAgo = creationDate.timeIntervalSince1970
 		
-		return ["image_url" : imageURL,
-				"image_height" : imageHeight,
-				"created_at" : createdAgo]
+		return [Constants.Database.imageURL : imageURL,
+				Constants.Database.imageHeight : imageHeight,
+				Constants.Database.createdAt : createdAgo]
 	}
 
 	init(imageURL: String, imageHeight: CGFloat) {
@@ -33,9 +33,9 @@ class Post {
 	
 	init?(snapshot: DataSnapshot) {
 		guard let dict = snapshot.value as? [String : Any],
-			let imageURL = dict["image_url"] as? String,
-			let imageHeight = dict["image_height"] as? CGFloat,
-			let createdAgo = dict["created_at"] as? TimeInterval
+			let imageURL = dict[Constants.Database.imageURL] as? String,
+			let imageHeight = dict[Constants.Database.imageHeight] as? CGFloat,
+			let createdAgo = dict[Constants.Database.createdAt] as? TimeInterval
 			else { return nil }
 		
 		self.key = snapshot.key

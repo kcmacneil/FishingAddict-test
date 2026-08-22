@@ -31,9 +31,7 @@ class CreateUsernameViewController: UIViewController {
 			//set userdefaults for persistance
 			User.setCurrent(user, writeToUserDefaults: true)
 			//redirect to main.storyboard
-			let initialViewController = UIStoryboard.initialViewController(for: .main)
-			self.view.window?.rootViewController = initialViewController
-			self.view.window?.makeKeyAndVisible()
+			self.view.window?.setRootViewController(for: .main)
 		}
 	}
 }

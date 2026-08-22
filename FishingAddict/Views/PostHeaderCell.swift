@@ -8,14 +8,11 @@
 
 import UIKit
 
-class PostHeaderCell: UITableViewCell {
+class PostHeaderCell: UITableViewCell, ReusableCell {
 static let height: CGFloat = 54
 
 	@IBOutlet weak var usernameLabel: UILabel!
 	
-	override func awakeFromNib() {
-		super.awakeFromNib()
-	}
 	@IBAction func optionsButtonTapped(_ sender: Any) {
 	print("options button tapped")
 	}

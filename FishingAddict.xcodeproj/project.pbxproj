@@ -34,6 +34,10 @@
 		2AF5562E21B5F56B00081884 /* PostImageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF5562D21B5F56B00081884 /* PostImageCell.swift */; };
 		2AF5563021B63D8200081884 /* PostHeaderCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF5562F21B63D8200081884 /* PostHeaderCell.swift */; };
 		2AF5563221B654A100081884 /* PostActionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF5563121B654A100081884 /* PostActionCell.swift */; };
+		2AF5564021B6A00100081884 /* DatabaseReference+Utility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF5563F21B6A00100081884 /* DatabaseReference+Utility.swift */; };
+		2AF5564221B6A00200081884 /* UIWindow+RootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF5564121B6A00200081884 /* UIWindow+RootViewController.swift */; };
+		2AF5564421B6A00300081884 /* UITableView+ReusableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF5564321B6A00300081884 /* UITableView+ReusableCell.swift */; };
+		2AF5564621B6A00400081884 /* ServiceError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF5564521B6A00400081884 /* ServiceError.swift */; };
 		741ADA76968DEBB23CA15DAE /* Pods_FishingAddictTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 689D2789CC187A6BB0BD4F4B /* Pods_FishingAddictTests.framework */; };
 		B9E7F4F82F35126BA2701D38 /* Pods_FishingAddictUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A23BCB27CE10E2CA070B6F6 /* Pods_FishingAddictUITests.framework */; };
 		BE560F800AAC4FC508B19282 /* Pods_FishingAddict.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7210BB567676195CA98B4C66 /* Pods_FishingAddict.framework */; };
@@ -92,6 +96,10 @@
 		2AF5562D21B5F56B00081884 /* PostImageCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostImageCell.swift; sourceTree = "<group>"; };
 		2AF5562F21B63D8200081884 /* PostHeaderCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostHeaderCell.swift; sourceTree = "<group>"; };
 		2AF5563121B654A100081884 /* PostActionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostActionCell.swift; sourceTree = "<group>"; };
+		2AF5563F21B6A00100081884 /* DatabaseReference+Utility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DatabaseReference+Utility.swift"; sourceTree = "<group>"; };
+		2AF5564121B6A00200081884 /* UIWindow+RootViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIWindow+RootViewController.swift"; sourceTree = "<group>"; };
+		2AF5564321B6A00300081884 /* UITableView+ReusableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITableView+ReusableCell.swift"; sourceTree = "<group>"; };
+		2AF5564521B6A00400081884 /* ServiceError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceError.swift; sourceTree = "<group>"; };
 		4A20ED41B4AFEAF1C3FC6226 /* Pods-FishingAddictTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FishingAddictTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-FishingAddictTests/Pods-FishingAddictTests.release.xcconfig"; sourceTree = "<group>"; };
 		689D2789CC187A6BB0BD4F4B /* Pods_FishingAddictTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_FishingAddictTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6AD899EE324D29C4178075B9 /* Pods-FishingAddictUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FishingAddictUITests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-FishingAddictUITests/Pods-FishingAddictUITests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -252,6 +260,9 @@
 				2AF5561421B4EA2100081884 /* Storyboard+Utility.swift */,
 				2AF5562521B5B25400081884 /* UIImage+Size.swift */,
 				2AF5562721B5B33500081884 /* StorageReference+Post.swift */,
+				2AF5563F21B6A00100081884 /* DatabaseReference+Utility.swift */,
+				2AF5564121B6A00200081884 /* UIWindow+RootViewController.swift */,
+				2AF5564321B6A00300081884 /* UITableView+ReusableCell.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -279,6 +290,7 @@
 			isa = PBXGroup;
 			children = (
 				2AF5561D21B56F1F00081884 /* FAPhotoHelper.swift */,
+				2AF5564521B6A00400081884 /* ServiceError.swift */,
 			);
 			path = Helpers;
 			sourceTree = "<group>";
@@ -589,6 +601,10 @@
 				2AF5560D21B4C34500081884 /* User.swift in Sources */,
 				2AF5561521B4EA2100081884 /* Storyboard+Utility.swift in Sources */,
 				2AF5561321B4E5B900081884 /* Constants.swift in Sources */,
+				2AF5564021B6A00100081884 /* DatabaseReference+Utility.swift in Sources */,
+				2AF5564221B6A00200081884 /* UIWindow+RootViewController.swift in Sources */,
+				2AF5564421B6A00300081884 /* UITableView+ReusableCell.swift in Sources */,
+				2AF5564621B6A00400081884 /* ServiceError.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
