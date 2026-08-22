@@ -54,9 +54,7 @@ extension LoginViewController: FUIAuthDelegate {
 			if let user = user {
 				// handle existing user
 				User.setCurrent(user, writeToUserDefaults: true)
-				let initialViewController = UIStoryboard.initialViewController(for: .main)
-				self.view.window?.rootViewController = initialViewController
-				self.view.window?.makeKeyAndVisible()
+				self.view.window?.setRootViewController(for: .main)
 			} else {
 				// handle new user
 				self.performSegue(withIdentifier: Constants.Segue.toCreateUsername, sender: self)

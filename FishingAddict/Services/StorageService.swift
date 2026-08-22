@@ -22,17 +22,11 @@ struct StorageService {
 		// 2
 		reference.putData(imageData, metadata: nil, completion: { (metadata, error) in
 			// 3
-			if let error = error {
-				assertionFailure(error.localizedDescription)
-				return completion(nil)
-			}
+			if ServiceError.handle(error, completion: completion) { return }
 			
 			// 4
 			reference.downloadURL(completion: { (url, error) in
-				if let error = error {
-					assertionFailure(error.localizedDescription)
-					return completion(nil)
-				}
+				if ServiceError.handle(error, completion: completion) { return }
 				completion(url)
 			})
 		})

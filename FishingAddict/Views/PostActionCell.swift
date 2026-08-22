@@ -8,18 +8,12 @@
 
 import UIKit
 
-class PostActionCell: UITableViewCell {
+class PostActionCell: UITableViewCell, ReusableCell {
 	static let height: CGFloat = 46
 	//MARK: - Subviews
 	@IBOutlet weak var likeButton: UIButton!
 	@IBOutlet weak var likeCountLabel: UILabel!
 	@IBOutlet weak var timeAgoLabel: UILabel!
-	
-	// MARK: - Cell Lifecycle
-	
-	override func awakeFromNib() {
-		super.awakeFromNib()
-	}
 	
 	// MARK: - IBActions
 	

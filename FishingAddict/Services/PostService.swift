@@ -35,7 +35,7 @@ struct PostService {
 		// 3
 		let dict = post.dictValue
 		// 4
-		let postRef = Database.database().reference().child("posts").child(currentUser.uid).childByAutoId()
+		let postRef = DatabaseReference.posts(uid: currentUser.uid).childByAutoId()
 		//5
 		postRef.updateChildValues(dict)
 	}

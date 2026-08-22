@@ -8,11 +8,7 @@
 import UIKit
 
 // not completed
-class PostImageCell: UITableViewCell {
+class PostImageCell: UITableViewCell, ReusableCell {
 	
 	@IBOutlet weak var postImageView: UIImageView!
-	
-	override func awakeFromNib() {
-		super.awakeFromNib()
-	}
 }
