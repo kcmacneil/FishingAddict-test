@@ -11,44 +11,60 @@ import FirebaseDatabase
 
 struct UserService {
 	
-	static func show(forUID uid: String, completion: @escaping (User?) -> Void) {
+	static func show(forUID uid: String, completion: @escaping (ServiceResult<User?>) -> Void) {
 		let ref = Database.database().reference().child("users").child(uid)
 		ref.observeSingleEvent(of: .value, with: { (snapshot) in
+			guard snapshot.exists() else {
+				return completion(.success(nil))
+			}
 			guard let user = User(snapshot: snapshot) else {
-				return completion(nil)
+				return completion(.failure(FishingAddictError.invalidResponse("user")))
 			}
 			
-			completion(user)
+			completion(.success(user))
+		}, withCancel: { error in
+			completion(.failure(error))
 		})
 	}
 	
 	
-	static func create(_ firUser: FIRUser, username: String, completion: @escaping (User?) -> Void) {
+	static func create(_ firUser: FIRUser, username: String, completion: @escaping (ServiceResult<User>) -> Void) {
 		let userAttrs = ["username": username]
 		
 		let ref = Database.database().reference().child("users").child(firUser.uid)
 		ref.setValue(userAttrs) { (error, ref) in
 			if let error = error {
-				assertionFailure(error.localizedDescription)
-				return completion(nil)
+				return completion(.failure(error))
 			}
 			
 			ref.observeSingleEvent(of: .value, with: { (snapshot) in
-				let user = User(snapshot: snapshot)
-				completion(user)
+				guard let user = User(snapshot: snapshot) else {
+					return completion(.failure(FishingAddictError.invalidResponse("user")))
+				}
+				completion(.success(user))
+			}, withCancel: { error in
+				completion(.failure(error))
 			})
 		}
 	}
-	static func posts(for user: User, completion: @escaping ([Post]) -> Void) {
+	static func posts(for user: User, completion: @escaping (ServiceResult<[Post]>) -> Void) {
 		let ref = Database.database().reference().child("posts").child(user.uid)
 		
 		ref.observeSingleEvent(of: .value, with: { (snapshot) in
-			guard let snapshot = snapshot.children.allObjects as? [DataSnapshot] else {
-				return completion([])
+			guard let snapshots = snapshot.children.allObjects as? [DataSnapshot] else {
+				return completion(.failure(FishingAddictError.invalidResponse("post")))
 			}
 			
-			let posts = snapshot.reversed().compactMap(Post.init)
-			completion(posts)
+			var posts = [Post]()
+			for snapshot in snapshots.reversed() {
+				guard let post = Post(snapshot: snapshot) else {
+					return completion(.failure(FishingAddictError.invalidResponse("post")))
+				}
+				posts.append(post)
+			}
+			completion(.success(posts))
+		}, withCancel: { error in
+			completion(.failure(error))
 		})
 	}
 

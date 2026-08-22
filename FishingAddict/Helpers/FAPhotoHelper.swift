@@ -13,7 +13,7 @@ import UIKit
 class FAPhotoHelper: NSObject {
 	
 	// MARK: - Properties
-	var completionHandler: ((UIImage) -> Void)?
+	var completionHandler: ((ServiceResult<UIImage>) -> Void)?
 	
 	// MARK: - Helper Methods
 	
@@ -49,10 +49,13 @@ class FAPhotoHelper: NSObject {
 
 extension FAPhotoHelper: UINavigationControllerDelegate, UIImagePickerControllerDelegate {
 		func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
-		if let selectedImage = info[UIImagePickerController.InfoKey.originalImage] as? UIImage {
-			completionHandler?(selectedImage)
+		guard let selectedImage = info[UIImagePickerController.InfoKey.originalImage] as? UIImage else {
+			completionHandler?(.failure(FishingAddictError.invalidResponse("selected image")))
+			picker.dismiss(animated: true)
+			return
 		}
 		
+		completionHandler?(.success(selectedImage))
 		picker.dismiss(animated: true)
 	}
 	

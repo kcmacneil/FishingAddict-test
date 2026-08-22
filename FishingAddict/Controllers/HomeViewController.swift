@@ -18,9 +18,14 @@ class HomeViewController: UIViewController{
 	override func viewDidLoad() {
 		super.viewDidLoad()
 		configureTableView()
-		UserService.posts(for: User.current) { (posts) in
-			self.posts = posts
-			self.tableView.reloadData()
+		UserService.posts(for: User.current) { result in
+			switch result {
+			case .success(let posts):
+				self.posts = posts
+				self.tableView.reloadData()
+			case .failure(let error):
+				self.presentError(error)
+			}
 		}
 	}
 	func configureTableView() {

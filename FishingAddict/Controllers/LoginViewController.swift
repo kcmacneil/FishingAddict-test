@@ -30,8 +30,10 @@ class LoginViewController: UIViewController {
 	}
     @IBAction func loginButtonTapped(_ sender: UIButton) {
         print("login Button Tapped")
-        guard let authUI = FUIAuth.defaultAuthUI()
-            else {return}
+        guard let authUI = FUIAuth.defaultAuthUI() else {
+			presentError(FishingAddictError.authenticationUnavailable)
+			return
+		}
         authUI.delegate = self
         let providers: [FUIAuthProvider] = [FUIGoogleAuth()]
         authUI.providers = providers
@@ -43,23 +45,31 @@ class LoginViewController: UIViewController {
 extension LoginViewController: FUIAuthDelegate {
     func authUI(_ authUI: FUIAuth, didSignInWith authDataResult: AuthDataResult?, error: Error?) {
         if let error = error{
-            assertionFailure("Error signing in: \(error.localizedDescription)")
+            presentError(error)
             return
         }
-		guard let user = authDataResult?.user
-		else { return }
-		
-		
-		UserService.show(forUID: user.uid) { (user) in
-			if let user = user {
-				// handle existing user
-				User.setCurrent(user, writeToUserDefaults: true)
-				let initialViewController = UIStoryboard.initialViewController(for: .main)
-				self.view.window?.rootViewController = initialViewController
-				self.view.window?.makeKeyAndVisible()
-			} else {
-				// handle new user
-				self.performSegue(withIdentifier: Constants.Segue.toCreateUsername, sender: self)
+		guard let user = authDataResult?.user else {
+			presentError(FishingAddictError.invalidResponse("authentication"))
+			return
+		}
+
+		UserService.show(forUID: user.uid) { result in
+			switch result {
+			case .success(let user):
+				if let user = user {
+					do {
+						try User.setCurrent(user, writeToUserDefaults: true)
+						let initialViewController = UIStoryboard.initialViewController(for: .main)
+						self.view.window?.rootViewController = initialViewController
+						self.view.window?.makeKeyAndVisible()
+					} catch {
+						self.presentError(error)
+					}
+				} else {
+					self.performSegue(withIdentifier: Constants.Segue.toCreateUsername, sender: self)
+				}
+			case .failure(let error):
+				self.presentError(error)
 			}
 		}
 		
