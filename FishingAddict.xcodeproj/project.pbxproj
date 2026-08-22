@@ -11,6 +11,11 @@
 		2AF555CF21B3889700081884 /* FishingAddict.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 2AF555CD21B3889700081884 /* FishingAddict.xcdatamodeld */; };
 		2AF555D121B3889800081884 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2AF555D021B3889800081884 /* Assets.xcassets */; };
 		2AF555DF21B3889900081884 /* FishingAddictTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF555DE21B3889900081884 /* FishingAddictTests.swift */; };
+		3AF001012208220000000001 /* PostTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AF001002208220000000001 /* PostTests.swift */; };
+		3AF001012208220000000002 /* UserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AF001002208220000000002 /* UserTests.swift */; };
+		3AF001012208220000000003 /* UIImageSizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AF001002208220000000003 /* UIImageSizeTests.swift */; };
+		3AF001012208220000000004 /* StoryboardUtilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AF001002208220000000004 /* StoryboardUtilityTests.swift */; };
+		3AF001012208220000000005 /* ConstantsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AF001002208220000000005 /* ConstantsTests.swift */; };
 		2AF555EA21B3889900081884 /* FishingAddictUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF555E921B3889900081884 /* FishingAddictUITests.swift */; };
 		2AF555F821B39A1600081884 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2AF555F721B39A1600081884 /* GoogleService-Info.plist */; };
 		2AF555FB21B3CB4500081884 /* Login.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 2AF555FA21B3CB4500081884 /* Login.storyboard */; };
@@ -65,6 +70,11 @@
 		2AF555D521B3889800081884 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		2AF555DA21B3889900081884 /* FishingAddictTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FishingAddictTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2AF555DE21B3889900081884 /* FishingAddictTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FishingAddictTests.swift; sourceTree = "<group>"; };
+		3AF001002208220000000001 /* PostTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostTests.swift; sourceTree = "<group>"; };
+		3AF001002208220000000002 /* UserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserTests.swift; sourceTree = "<group>"; };
+		3AF001002208220000000003 /* UIImageSizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIImageSizeTests.swift; sourceTree = "<group>"; };
+		3AF001002208220000000004 /* StoryboardUtilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryboardUtilityTests.swift; sourceTree = "<group>"; };
+		3AF001002208220000000005 /* ConstantsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConstantsTests.swift; sourceTree = "<group>"; };
 		2AF555E021B3889900081884 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		2AF555E521B3889900081884 /* FishingAddictUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FishingAddictUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2AF555E921B3889900081884 /* FishingAddictUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FishingAddictUITests.swift; sourceTree = "<group>"; };
@@ -190,6 +200,11 @@
 			isa = PBXGroup;
 			children = (
 				2AF555DE21B3889900081884 /* FishingAddictTests.swift */,
+				3AF001002208220000000001 /* PostTests.swift */,
+				3AF001002208220000000002 /* UserTests.swift */,
+				3AF001002208220000000003 /* UIImageSizeTests.swift */,
+				3AF001002208220000000004 /* StoryboardUtilityTests.swift */,
+				3AF001002208220000000005 /* ConstantsTests.swift */,
 				2AF555E021B3889900081884 /* Info.plist */,
 			);
 			path = FishingAddictTests;
@@ -597,6 +612,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				2AF555DF21B3889900081884 /* FishingAddictTests.swift in Sources */,
+				3AF001012208220000000001 /* PostTests.swift in Sources */,
+				3AF001012208220000000002 /* UserTests.swift in Sources */,
+				3AF001012208220000000003 /* UIImageSizeTests.swift in Sources */,
+				3AF001012208220000000004 /* StoryboardUtilityTests.swift in Sources */,
+				3AF001012208220000000005 /* ConstantsTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
