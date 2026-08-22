@@ -11,12 +11,21 @@ class MainTabBarController: UITabBarController {
 // MARK: - Properties
 let photoHelper = FAPhotoHelper()
 	
-// MARK - Helper Methods
+	// MARK - Helper Methods
 	override func viewDidLoad() {
 		super.viewDidLoad()
-		
-		photoHelper.completionHandler = { image in
-			PostService.create(for: image)
+
+		photoHelper.completionHandler = { result in
+			switch result {
+			case .success(let image):
+				PostService.create(for: image) { result in
+					if case .failure(let error) = result {
+						self.presentError(error)
+					}
+				}
+			case .failure(let error):
+				self.presentError(error)
+			}
 		}
 
 		delegate = self

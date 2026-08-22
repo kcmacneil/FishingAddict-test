@@ -102,11 +102,17 @@ extension AppDelegate {
 		let defaults = UserDefaults.standard
 		let initialViewController: UIViewController
 		
-		if let _ = Auth.auth().currentUser,
-			let userData = defaults.object(forKey: Constants.UserDefaults.currentUser) as? Data,
-			let user = try? JSONDecoder().decode(User.self, from: userData) {
-			User.setCurrent(user)
-			initialViewController = UIStoryboard.initialViewController(for: .main)
+		if Auth.auth().currentUser != nil,
+			let userData = defaults.object(forKey: Constants.UserDefaults.currentUser) as? Data {
+			do {
+				let user = try JSONDecoder().decode(User.self, from: userData)
+				User.setCurrent(user)
+				initialViewController = UIStoryboard.initialViewController(for: .main)
+			} catch {
+				NSLog("Failed to restore the current user: %@", error.localizedDescription)
+				defaults.removeObject(forKey: Constants.UserDefaults.currentUser)
+				initialViewController = UIStoryboard.initialViewController(for: .login)
+			}
 		} else {
 			initialViewController = UIStoryboard.initialViewController(for: .login)
 		}

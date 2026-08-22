@@ -31,3 +31,23 @@ extension UIStoryboard {
 		return initialViewController
 	}
 }
+
+extension UIViewController {
+	func presentError(_ error: Error) {
+		if !Thread.isMainThread {
+			DispatchQueue.main.async {
+				self.presentError(error)
+			}
+			return
+		}
+
+		let alertController = UIAlertController(
+			title: "Something Went Wrong",
+			message: error.localizedDescription,
+			preferredStyle: .alert
+		)
+		alertController.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+		let presenter = presentedViewController ?? self
+		presenter.present(alertController, animated: true)
+	}
+}
